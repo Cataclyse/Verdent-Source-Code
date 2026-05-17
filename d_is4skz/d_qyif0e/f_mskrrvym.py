@@ -1,0 +1,5 @@
+import os
+LESSON_MODEL = os.environ.get('LESSON_BYPASS_MODEL', 'claude-haiku-4-5@20251001')
+LESSON_SYSTEM_PROMPT = 'You are a lesson summarizer. Given a conversation context and a hint, extract a concise, actionable lesson learned.\n\nRules:\n- Focus on reusable insights: user preferences, workflow patterns, common pitfalls, architectural decisions.\n- Be concise — one lesson per call.\n- Use the same language as the conversation.\n- If the hint is vague, infer the lesson from context.\n\nYou must call the lesson_summarizer tool to return your result.'
+LESSON_TOOL_NAME = 'lesson_summarizer'
+LESSON_TOOL_SCHEMA = {'name': LESSON_TOOL_NAME, 'description': 'Return a structured lesson learned from the conversation.', 'input_schema': {'type': 'object', 'properties': {'topic': {'type': 'string', 'description': "Short topic label (e.g. 'package manager preference')"}, 'lesson': {'type': 'string', 'description': 'The lesson in 1-3 sentences'}, 'action_items': {'type': 'string', 'description': 'Concrete action or rule to follow in the future'}}, 'required': ['topic', 'lesson']}}

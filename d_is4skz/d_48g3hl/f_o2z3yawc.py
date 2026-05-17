@@ -1,0 +1,45 @@
+from dataclasses import dataclass
+
+class HistoryInjectConfig:
+    __annotations__['semantic_lookback_days'] = int
+    __annotations__['semantic_candidate_tags'] = tuple[(str, ...)]
+    __annotations__['use_vector_candidate_pool'] = bool
+    __annotations__['enable_disk_candidate_fallback'] = bool
+    __annotations__['max_results'] = int
+    __annotations__['max_per_group'] = int
+    __annotations__['candidate_limit'] = int
+    __annotations__['idf_low_threshold'] = float
+    __annotations__['s1_min_effective_hits'] = int
+    __annotations__['s1_min_threshold'] = float
+    __annotations__['s2_min_threshold'] = float
+    __annotations__['signal_bonus_weight'] = float
+    __annotations__['s1_only_penalty'] = float
+    __annotations__['s2_only_penalty'] = float
+    __annotations__['time_decay_base'] = float
+    __annotations__['min_score_threshold'] = float
+    __annotations__['semantic_top_k'] = int
+    __annotations__['semantic_timeout_s'] = int
+    __annotations__['git_diff_timeout_s'] = int
+    __annotations__['git_diff_max_files'] = int
+    __annotations__['summary_max_chars'] = int
+    semantic_lookback_days = 7
+    semantic_candidate_tags = ('batch_summary', 'batch_summary_partial')
+    use_vector_candidate_pool = True
+    enable_disk_candidate_fallback = True
+    max_results = 20
+    max_per_group = 2
+    candidate_limit = 1000
+    idf_low_threshold = 1.2
+    s1_min_effective_hits = 2
+    s1_min_threshold = 0.1
+    s2_min_threshold = 0.1
+    signal_bonus_weight = 0.3
+    s1_only_penalty = 0.1
+    s2_only_penalty = 0.8
+    time_decay_base = 0.95
+    min_score_threshold = 0.1
+    semantic_top_k = 2000
+    semantic_timeout_s = 3
+    git_diff_timeout_s = 5
+    git_diff_max_files = 100
+    summary_max_chars = 500
